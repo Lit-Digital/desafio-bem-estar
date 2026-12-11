@@ -21,7 +21,12 @@ npm run dev
 ```
 
 ## Publicar no GitHub Pages
-O repositório já tem o workflow `.github/workflows/deploy.yml`. Em **Settings › Pages › Source**, escolha **GitHub Actions**; cada push na `main` publica. A navegação usa `#/`, então funciona em qualquer nome de repositório.
+O site compilado fica no branch `gh-pages` (Settings › Pages › Deploy from a branch › `gh-pages` / root). Para atualizar:
+```
+npm run build
+npx gh-pages -d dist --dotfiles
+```
+Alternativa com GitHub Actions (precisa de token com escopo `workflow`): copie `docs/deploy-actions.yml.exemplo` para `.github/workflows/deploy.yml` e mude a fonte do Pages para "GitHub Actions".
 
 ## Para o Power Apps (próxima fase)
 | Protótipo | Power Apps |
