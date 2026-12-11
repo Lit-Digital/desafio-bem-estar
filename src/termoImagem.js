@@ -11,6 +11,15 @@ function carregaSvg(svg) {
   });
 }
 
+function carregaImagem(src) {
+  return new Promise((ok, erro) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = erro;
+    img.src = src;
+  });
+}
+
 function linhas(ctx, texto, largura) {
   const palavras = texto.split(' ');
   const out = [];
@@ -74,47 +83,49 @@ export async function gerarImagemTermo(p, participantes) {
   const img = await carregaSvg(svgPersonagem(p.desafio));
   ctx.drawImage(img, W - M - 240, 40, 240, 240);
 
+  const logo = await carregaImagem('./abbott-logo.png').catch(() => null);
+  if (logo) ctx.drawImage(logo, M, 44, 30 * (logo.width / logo.height), 30);
   ctx.fillStyle = h.texto;
-  ctx.font = '600 26px Inter, sans-serif';
-  ctx.fillText(PROGRAMA.nome.toUpperCase(), M, 100);
-  ctx.fillStyle = '#14213D';
-  ctx.font = '700 54px "Space Grotesk", sans-serif';
-  escreve(ctx, 'Termo simbólico de compromisso', M, 170, 620, 62);
+  ctx.font = '600 24px Inter, sans-serif';
+  ctx.fillText(PROGRAMA.nome.toUpperCase(), M, 118);
+  ctx.fillStyle = '#000075';
+  ctx.font = '700 54px "Source Serif 4", sans-serif';
+  escreve(ctx, 'Termo simbólico de compromisso', M, 182, 620, 60);
   ctx.fillStyle = h.texto;
   ctx.font = '600 28px Inter, sans-serif';
-  ctx.fillText(`${h.desafio} · com ${h.personagem}`, M, 290);
+  ctx.fillText(`${h.desafio} · com ${h.personagem}`, M, 296);
 
-  ctx.fillStyle = '#14213D';
+  ctx.fillStyle = '#000075';
   ctx.font = '400 34px Inter, sans-serif';
   let y = escreve(ctx, termo, M, yTermo, W - 2 * M, 50);
-  ctx.fillStyle = '#3B4A6B';
+  ctx.fillStyle = '#344042';
   ctx.font = '400 28px Inter, sans-serif';
   escreve(ctx, 'Este compromisso é simbólico: não vale nota nem cobrança. Vale o cuidado comigo, um dia de cada vez.', M, y + 30, W - 2 * M, 42);
 
-  ctx.fillStyle = '#14213D';
-  ctx.font = 'italic 600 48px "Space Grotesk", sans-serif';
+  ctx.fillStyle = '#000075';
+  ctx.font = 'italic 600 48px "Source Serif 4", sans-serif';
   ctx.fillText(p.assinatura, M, yAss);
   ctx.fillRect(M, yAss + 22, 560, 3);
-  ctx.fillStyle = '#56627D';
+  ctx.fillStyle = '#5C6668';
   ctx.font = '400 22px Inter, sans-serif';
   ctx.fillText(`Assinado em ${new Date(p.data).toLocaleDateString('pt-BR')}`, M, yAss + 60);
 
-  ctx.fillStyle = '#14213D';
-  ctx.font = '700 30px "Space Grotesk", sans-serif';
+  ctx.fillStyle = '#000075';
+  ctx.font = '700 30px "Source Serif 4", sans-serif';
   ctx.fillText('Você no mosaico do programa', M, yMosaico - 30);
   for (let i = 0; i < rows * cols; i++) {
     const x = M + (i % cols) * (tile + gap);
     const yy = yMosaico + Math.floor(i / cols) * (tile + gap);
     const q = lista[i];
     retArred(ctx, x, yy, tile, tile, 8);
-    if (!q) { ctx.fillStyle = '#EDF0F5'; ctx.fill(); continue; }
+    if (!q) { ctx.fillStyle = '#F2EBDE'; ctx.fill(); continue; }
     if (q.id === p.id) {
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
       ctx.lineWidth = 6;
       ctx.strokeStyle = h.cor;
       ctx.stroke();
-      ctx.fillStyle = '#14213D';
+      ctx.fillStyle = '#000075';
       ctx.font = `700 ${Math.round(tile * 0.36)}px Inter, sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillText(iniciais(q.nome), x + tile / 2, yy + tile / 2 + tile * 0.13);
@@ -125,7 +136,7 @@ export async function gerarImagemTermo(p, participantes) {
     }
   }
 
-  ctx.fillStyle = '#56627D';
+  ctx.fillStyle = '#5C6668';
   ctx.font = '400 20px Inter, sans-serif';
   escreve(ctx, PROGRAMA.aviso, M, H - 90, W - 2 * M, 28);
   return cv.toDataURL('image/png');

@@ -1,4 +1,4 @@
-# Desafio Bem-Estar — protótipo
+# Abbott · Desafio Bem-Estar — protótipo
 
 Questionário de hábitos que sugere um desafio de 21 dias, com um personagem para cada hábito. A pessoa assina um termo simbólico de compromisso e vira um quadrado no mosaico do programa, que vai por e-mail.
 

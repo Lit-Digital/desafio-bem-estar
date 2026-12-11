@@ -62,6 +62,10 @@ export function EmailPrevia({ p, participantes }) {
         <div><dt>Assunto</dt><dd>Seu compromisso com o desafio {h.desafio}</dd></div>
       </dl>
       <div className="email-corpo">
+        <div className="email-marca">
+          <img src="./abbott-logo.png" alt="Abbott" />
+          <span>{PROGRAMA.nome}</span>
+        </div>
         <div className="email-topo" style={{ background: h.tinta }}>
           <Personagem tipo={p.desafio} tam={96} />
           <div>

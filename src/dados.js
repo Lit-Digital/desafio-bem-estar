@@ -9,31 +9,31 @@ export const PROGRAMA = {
 
 export const HAB = {
   sono: {
-    id: 'sono', nome: 'Sono', cor: '#4C5BD4', tinta: '#EEF0FD', texto: '#3341B0',
+    id: 'sono', nome: 'Sono', cor: '#2E4AED', tinta: '#D6DBFC', texto: '#000075',
     personagem: 'Lumi, a Coruja', desafio: '21 Noites de Sono',
     frase: 'Seu corpo pede descanso de verdade. Vamos recuperar suas noites, uma de cada vez.',
     missoes: ['Desligar as telas 30 minutos antes de deitar', 'Dormir e acordar sempre no mesmo horário', 'Anotar como acordou, de 1 a 5'],
   },
   movimento: {
-    id: 'movimento', nome: 'Movimento', cor: '#E8742A', tinta: '#FDF0E6', texto: '#A5480E',
+    id: 'movimento', nome: 'Movimento', cor: '#FF5729', tinta: '#FCDED4', texto: '#520000',
     personagem: 'Tico, a Raposa', desafio: 'Mexa-se 30',
     frase: 'Pequenos movimentos somam. Em 21 dias, o seu corpo vai sentir a diferença.',
     missoes: ['30 minutos de caminhada ou atividade', 'Levantar 3 minutos a cada hora sentado', 'Escada no lugar do elevador uma vez por dia'],
   },
   alimentacao: {
-    id: 'alimentacao', nome: 'Alimentação', cor: '#2E9E5B', tinta: '#E7F6ED', texto: '#1F7443',
+    id: 'alimentacao', nome: 'Alimentação', cor: '#73D26B', tinta: '#E3FAE0', texto: '#124F00',
     personagem: 'Nina, a Coelha', desafio: 'Prato Colorido',
     frase: 'Quanto mais cores no prato, mais nutrientes. Bora colorir as refeições?',
     missoes: ['Três cores diferentes no almoço', 'Uma fruta no lugar de um lanche industrializado', 'Montar ou cozinhar uma refeição por dia'],
   },
   hidratacao: {
-    id: 'hidratacao', nome: 'Hidratação', cor: '#1A93B8', tinta: '#E5F4F9', texto: '#0E6A86',
+    id: 'hidratacao', nome: 'Hidratação', cor: '#00BFDE', tinta: '#CCF2FA', texto: '#003D54',
     personagem: 'Gota', desafio: '8 Copos por Dia',
     frase: 'Água é energia. O seu desafio é transformar beber água em hábito.',
     missoes: ['Um copo de água ao acordar', 'Garrafa sempre por perto no trabalho', 'Trocar um refrigerante ou suco por água'],
   },
   mente: {
-    id: 'mente', nome: 'Mente', cor: '#8A5CC7', tinta: '#F2ECFA', texto: '#6A3FA8',
+    id: 'mente', nome: 'Mente', cor: '#8054F2', tinta: '#E5DEFC', texto: '#330066',
     personagem: 'Zeca, a Tartaruga', desafio: 'Pausa Consciente',
     frase: 'Ir devagar também é avançar. Vamos criar pausas que recarregam a mente.',
     missoes: ['Cinco minutos de respiração guiada', 'Uma pausa sem tela a cada duas horas', 'Anotar uma coisa boa do dia antes de dormir'],

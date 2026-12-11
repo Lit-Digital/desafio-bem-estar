@@ -21,7 +21,8 @@ export default function App() {
     <>
       <header className="topo-app">
         <a className="marca" href="#/">
-          <span className="marca-icone" aria-hidden="true"><i /><i /><i /><i /></span>
+          <img src="./abbott-logo.png" alt="Abbott" className="marca-logo" />
+          <span className="marca-divisor" aria-hidden="true" />
           {PROGRAMA.nome}
         </a>
         <nav aria-label="Principal">
